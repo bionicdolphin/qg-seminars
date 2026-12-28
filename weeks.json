@@ -1,0 +1,82 @@
+[
+  {
+    "monday": "2026-12-28",
+    "checked": "2026-12-28",
+    "note": "本期各场的官方详情均未公布报名要求及有效截止日期。BIMSA 的两个 .net 页面未显示完整内容，已通过 .cn 官网的系列页和单场公告复核。",
+    "talks": [
+      {
+        "date": "2026-12-29",
+        "time": "10:00–12:00",
+        "title": "How much can Gravitons be Squeezed?",
+        "speaker": "Dorlis Panagiotis",
+        "affiliation": "雅典国立技术大学博士，即将入职 ICTP-AP",
+        "mode": "线上",
+        "venue": "腾讯会议",
+        "url": "https://ictp-ap.org/event/302",
+        "access": "海报未公布密码和直达链接",
+        "summary": "旋转黑洞周围的轴子云能否产生引力子的压缩态，让我们在不探测单个引力子的情况下看到引力场的量子特征？",
+        "meetingId": "111 986 716",
+        "poster": "https://ictpap.oss-cn-beijing.aliyuncs.com/prod/uploads/20261225/134114623103428/12.29-ICTP-AP-Seminar%E6%B5%B7%E6%8A%A5-Dorlis-final.jpg"
+      },
+      {
+        "date": "2026-12-29",
+        "time": "13:50–15:50",
+        "title": "Not All Holographic Entropy Inequalities Are Free of Area Law Ultraviolet Divergences",
+        "speaker": "Xin-Xiang Ju",
+        "affiliation": "清华大学高等研究院",
+        "mode": "线上",
+        "venue": "Zoom",
+        "url": "https://www.bimsa.cn/zh-CN/talk/58447.html",
+        "paper": "https://arxiv.org/abs/2611.21726",
+        "pick": true,
+        "summary": "同一个几何给出的纠缠熵满足许多不等式。为什么在有些组合里面积律发散恰好抵消，换一个组合却会留下来？",
+        "note": "可从论文引言的式 (2) 入手，先试着找出七项熵中哪些边界贡献互相抵消。",
+        "meetingId": "537 192 5549",
+        "passcode": "BIMSA",
+        "join": "https://us02web.zoom.us/my/bimsa06?pwd=U7j9HgFMGAhQpukU7eiIWmaE8ZeeNq.1"
+      },
+      {
+        "date": "2026-12-31",
+        "time": "10:00–11:30",
+        "title": "Learning Seminar on Wormhole Factorization Puzzle",
+        "speaker": "赵博文",
+        "affiliation": "BIMSA",
+        "mode": "线下",
+        "venue": "清华静斋 105",
+        "url": "https://www.bimsa.cn/zh-CN/research_detail/DynSysPerOrbTur.html",
+        "pick": true,
+        "summary": "两套独立边界理论的配分函数应该相乘。如果引力路径积分允许虫洞把两边连起来，它究竟计算了什么？",
+        "note": "按本次公告上午 10 点开始。页面顶部的 16:30 为常规时段。本次阅读篇目未公布。"
+      },
+      {
+        "date": "2026-12-31",
+        "time": "13:30–14:30",
+        "title": "Asymptotic Symmetries from String Field Theory",
+        "speaker": "张湘杭",
+        "affiliation": "名古屋大学",
+        "mode": "线下",
+        "venue": "清华双清综合楼 A 座 B627",
+        "url": "https://ymsc.tsinghua.edu.cn/info/1053/3910.htm",
+        "tag": "重讲",
+        "summary": "从 AdS₃ 中的闭弦场论直接出发，能否恢复边界超共形对称性，算出与低能引力相同的中心荷？",
+        "note": "与 12 月 25 日理论所报告同题、同摘要，本次在清华举行。"
+      },
+      {
+        "date": "2026-12-31",
+        "time": "15:00–16:00",
+        "title": "Surface sheaves on Calabi Yau threefolds and S-duality modularity conjecture, a complete proof!",
+        "speaker": "Artan Sheshmani",
+        "affiliation": "BIMSA",
+        "mode": "线上",
+        "venue": "Zoom",
+        "url": "https://www.bimsa.cn/talk/61770.html",
+        "tag": "选听",
+        "summary": "能否用代数几何严格验证弦论对 BPS 态计数的预言？这些态在大荷极限下与超对称黑洞的微观态有关。",
+        "note": "报告以代数几何证明为主。",
+        "meetingId": "638 227 8222",
+        "passcode": "BIMSA",
+        "join": "https://us05web.zoom.us/j/6382278222?pwd=N3FNMjdrVi9YYTJHVnJ5eVIxem96Zz09"
+      }
+    ]
+  }
+]

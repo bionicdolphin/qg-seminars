@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>北京量子引力讲座周报</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#11253d;--blue:#174dc0;--muted:#51657a;--line:#dce5ed;--hot:#b6421c;--serif:Georgia,'Times New Roman','Songti SC',serif}
+body{margin:0;color:var(--ink);background:#fff;font:1rem/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1120px,90%);margin:auto}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration:underline}
+button,select{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2c6dda;outline-offset:3px}
+.flex,.bar,.brand,.tools,.filters,.field{display:flex;align-items:center}
+.bar{height:74px;justify-content:space-between}
+.brand{gap:11px;font:bold 1.45rem var(--serif);letter-spacing:-.04em}
+.brand svg{width:43px;height:39px;stroke:var(--blue);fill:none;stroke-width:1.65}
+.tools,.filters{gap:5px;font-size:.92rem}
+.tools a{color:var(--ink);text-decoration:none;margin-right:18px}
+.tools a:hover{color:var(--blue)}
+.field{gap:8px;border:1px solid #cfd9e4;border-radius:7px;padding:7px 12px;position:relative;cursor:pointer}
+.field:hover{background:#f2f6fb}
+.field select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.field:focus-within{outline:2px solid var(--blue)}
+.icon{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:linear-gradient(100deg,#f0f6ff,#e5efff);overflow:hidden;border-block:1px solid #d9e5f6}
+.cover{position:relative;min-height:260px;display:flex;align-items:center}
+#mesh{height:126%;width:61%;position:absolute;right:-7%;top:-13%;pointer-events:none}
+.issue{padding:36px 0;isolation:isolate}
+.kicker{font-size:.83rem;color:var(--blue);letter-spacing:.16em;font-weight:650;display:flex;align-items:center;gap:12px}
+.kicker:before{content:'';height:2px;width:32px;background:currentColor}
+h1{font-size:clamp(2.1rem,3.6vw,3.1rem);line-height:1.25;margin:13px 0 16px;letter-spacing:.01em}
+#range{font:1.32rem var(--serif);font-variant-numeric:tabular-nums;letter-spacing:.028em}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin:34px 0 0;border-bottom:2px solid var(--ink);padding-bottom:17px}
+h2{font-weight:660;font-size:1.32rem;line-height:1.4;margin:0}
+#count{margin-left:.65rem;color:var(--blue);font:500 1.07rem var(--serif)}
+.timezone{font-size:.88rem;color:var(--muted);margin-left:18px}
+.filters button{padding:6px 16px;border-radius:6px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.filters button:hover{background:#edf3fa}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{background:var(--ink);color:white}
+.group{display:grid;grid-template-columns:155px 1fr;border-bottom:1px solid #9caec0}
+.day{padding:27px 0;font-size:.98rem;font-weight:500}
+.day b{display:block;font:normal 2rem var(--serif);letter-spacing:-.03em;line-height:1.25}
+.day span{color:var(--muted)}
+article{display:grid;grid-template-columns:1fr 200px;gap:34px;padding:26px 0 29px}
+article+article{border-top:1px solid var(--line)}
+.stamp{display:flex;gap:12px;align-items:center;color:var(--blue);font-variant-numeric:tabular-nums;font-size:1rem;font-weight:640;line-height:1.45}
+.stamp small{background:#edf3fa;border-radius:5px;color:var(--muted);font-size:.84rem;font-weight:550;padding:1px 7px}
+.stamp .pick{color:#a43b0c;background:#fff0e5}
+h3{font:600 clamp(1.28rem,1.65vw,1.52rem)/1.27 var(--serif);margin:8px 0 9px;letter-spacing:-.012em;overflow-wrap:anywhere}
+h3 a{color:inherit;text-decoration:none}
+h3 a:hover{color:var(--blue)}
+.speaker{color:var(--muted);font-size:.94rem}
+.speaker strong{color:var(--ink);font-weight:600}
+.speaker span:before{content:" · ";margin:0 4px;color:#8092aa}
+p{margin:9px 0 0}
+.summary{color:#364961}
+.note,.access,.sub{font-size:.89rem;color:var(--muted)}
+.venue{display:flex;gap:8px;align-items:flex-start;font-weight:550;line-height:1.45}
+.venue svg{margin-top:.12rem;color:var(--muted)}
+.access{margin:6px 0 0}
+.links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.91rem;margin-top:13px}
+.links a{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links svg{width:15px;height:15px}
+.sub{margin-top:24px}
+#sources{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 50px}
+#sources h2{font-size:1.03rem;margin-bottom:14px}
+#sources div{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:.91rem}
+#sources a{color:#415b78}
+#empty{padding:38px 0;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:980px){
+.group{grid-template-columns:110px 1fr}article{gap:18px;grid-template-columns:1fr 178px}.cover{min-height:226px}#mesh{right:-12%}.timezone{margin-left:10px}
+}
+@media(max-width:760px){
+.bar{height:62px}.brand{font-size:1.15rem;gap:6px}.brand svg{width:34px}.tools a{margin-right:8px}.field{padding:5px 8px}.tools,.filters{font-size:.88rem}
+.cover{min-height:194px}#mesh{width:78%;right:-35%;opacity:.48;mask-image:linear-gradient(to right,transparent 0%,black 43%)}
+h1{font-size:clamp(1.68rem,6.8vw,2.3rem)}#range{font-size:1.09rem}.kicker{font-size:.76rem;letter-spacing:.1em}
+.toolbar{align-items:start;flex-direction:column;gap:15px;margin-top:26px;padding-bottom:12px}
+.filters button{padding:6px 14px}.timezone{margin-left:auto}.toolbar>.flex{width:100%}
+.group{display:block}.day{display:flex;align-items:center;gap:12px;padding:18px 0 8px}.day b{font-size:1.55rem}.day span{font-size:.94rem}
+article{display:block;padding:14px 0 22px}article+article{padding-top:21px}
+aside{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;margin-top:14px;font-size:.92rem}
+.venue{flex:auto}.access{order:3;width:100%;margin:0}.links{margin:0}h3{font-size:1.33rem}
+}
+@media(max-width:420px){.tools a{display:none}.hero #mesh{opacity:.35}.filters{gap:1px}.filters button{padding-inline:12px}.field{gap:5px}}
+.credentials{margin:8px 0;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.credential{display:flex;align-items:center;gap:8px;min-height:29px}
+.credential>span:first-child{min-width:3em}
+.copy{font-size:.94rem;font-variant-numeric:tabular-nums;font-weight:580;display:inline-flex;align-items:center;padding:3px 0;gap:5px;color:var(--ink);line-height:1.35;overflow-wrap:anywhere;text-align:left}
+.copy svg{width:14px;height:14px;color:var(--muted)}
+.copy:hover,.copy:hover svg,.copy.done{color:var(--blue)}
+.entry{font-size:.93rem;display:inline-block;background:var(--blue);color:white;text-decoration:none;border-radius:6px;padding:6px 15px;font-weight:520}
+.entry:hover{background:#123c96;text-decoration:none}
+.credentials+.access{font-size:.875rem;max-width:100%}
+@media(max-width:760px){
+aside.online{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;border-left:2px solid #dbe8fc;padding-left:13px}
+.online .venue{grid-column:1;grid-row:1}
+.online .credentials{grid-column:1;grid-row:2;margin:0}
+.online .entry{grid-column:2;grid-row:2}
+.online .access,.online .links{grid-column:1/-1;order:initial}
+.online .links{margin-top:3px}
+}
+@media(max-width:370px){aside.online{grid-template-columns:1fr}.online .entry{grid-column:1;grid-row:auto;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="bar wrap">
+<div class="brand"><svg viewBox="0 0 48 42" aria-hidden="true"><g transform="rotate(-22 24 21)"><ellipse cx="24" cy="21" rx="22" ry="9"/><ellipse cx="24" cy="21" rx="22" ry="9" transform="rotate(60 24 21)"/><ellipse cx="24" cy="21" rx="22" ry="9" transform="rotate(120 24 21)"/><circle cx="24" cy="21" r="2.8" fill="#174dc0"/></g></svg>QG Beijing</div>
+<nav class="tools"><a href="#sources">信息来源</a>
+<label class="field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>周报归档<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><select id="archive" aria-label="选择周报日期"></select></label></nav>
+</header>
+<div class="hero"><div class="cover wrap">
+<svg id="mesh" viewBox="0 0 620 330" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg>
+<div class="issue"><div class="kicker">QUANTUM GRAVITY &nbsp; / &nbsp; WEEKLY</div><h1>北京量子引力讲座周报</h1><div id="range"></div></div>
+</div></div>
+<main class="wrap">
+<div class="toolbar"><div class="flex"><h2><span id="heading">讲座日程</span><span id="count" aria-live="polite"></span></h2><div class="timezone">北京时间 · UTC+8</div></div>
+<div class="filters" role="group" aria-label="筛选讲座"><button aria-pressed="true">全部</button><button aria-pressed="false">推荐</button><button aria-pressed="false">线上</button><button aria-pressed="false">线下</button></div></div>
+<noscript>请启用 JavaScript 查看本期日程，或通过下方链接访问各主办方官网。</noscript>
+<div id="schedule"></div><div id="empty" role="status" hidden></div>
+<div class="sub" id="notes"></div>
+<footer id="sources"><h2>官方信息来源</h2><div>
+<a href="https://itp.cas.cn/kxyj/xshd/xsbg/">中科院理论所</a>
+<a href="https://www.bimsa.cn/zh-CN/research_detail/StringyGeometry.html">BIMSA Quantum Fields and Strings</a>
+<a href="https://www.bimsa.cn/research_detail/stringsemianr.html">BIMSA–Tsinghua String Seminar</a>
+<a href="https://quantum.ucas.ac.cn/index.php/zh-CN/xyxw-2">国科大量子学院</a>
+<a href="https://ictp-ap.org/events/seminar">ICTP-AP</a>
+<a href="https://www.bimsa.cn/zh-CN/research_detail/QuantumInformationSeminar.html">YMSC–BIMSA Quantum Information</a>
+<a href="https://ymsc.tsinghua.edu.cn/xshd/tlb/jqtlb.htm">清华丘中心</a>
+<a href="https://www.bimsa.cn/zh-CN/research/seminar/current/page_1.html">BIMSA 讨论班</a>
+</div></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function illustrate(){
+ const svg=$("mesh"), ns="http://www.w3.org/2000/svg";
+ function add(name,attrs){const a=document.createElementNS(ns,name);for(const k in attrs)a.setAttribute(k,attrs[k]);svg.append(a);return a}
+ const tau=Math.PI*2;
+ function line(f,n,color,alpha,width=1,dash="none"){
+   const points=Array.from({length:n+1},(_,i)=>f(i/n).map(x=>x.toFixed(1)).join(",")).join(" ");
+   add("polyline",{points,stroke:color,"stroke-width":width,"stroke-dasharray":dash,fill:"none",opacity:alpha});
+ }
+ const blue="#134fbc", orange="#ec582c";
+ function project(x,y){return [320+.957*x+.29*y,165-.29*x+.957*y]}
+ function point(t,a){const r=46+167*t*t;return project(r*Math.cos(a),99*t+.245*r*Math.sin(a))}
+ line(s=>project(0,420*s-210),1,blue,.47,1,"3 5");
+ for(let i=0;i<52;i++){
+  const a=tau*i/52;
+  line(s=>point(s*2-1,a),72,blue,Math.sin(a)>0?.62:.29,.85);
+ }
+ for(let i=-17;i<=17;i++){
+   const t=Math.sign(i)*Math.pow(Math.abs(i)/17,.78);
+   line(s=>point(t,tau*s),130,blue,i===0||Math.abs(i)===17?.95:.53,i===0||Math.abs(i)===17?1.55:.84);
+ }
+ const ring=a=>[320+267*Math.cos(a)*.954-47*Math.sin(a)*.3,165+267*Math.cos(a)*.3+47*Math.sin(a)*.954];
+ line(s=>ring(tau*s),170,orange,.9,1.45);
+ for(const a of [.29,3.5]){const [cx,cy]=ring(a);add("circle",{cx,cy,r:5,fill:orange})}
+ for(const [x,y] of [[101,176],[570,134],[141,37],[488,288],[65,76],[545,220],[587,50],[206,255],[445,180]]){
+  add("path",{d:"M"+(x-4)+" "+y+"h8m-4 -4v8",stroke:blue,opacity:.54,"stroke-width":1.1})}
+}
+illustrate();
+const icons={online:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/>',local:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-1 1m2 5a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l1-1"/>'};
+function node(p,name,cls,txt){
+ const e=document.createElement(name);if(cls)e.className=cls;if(txt)e.textContent=txt;p.append(e);return e;
+}
+function icon(p,id){
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","icon");s.setAttribute("aria-hidden","true");s.innerHTML=icons[id];p.prepend(s);
+}
+function link(p,url,text){
+ if(!/^https:\/\//.test(url))return node(p,"span","",text);
+ const a=node(p,"a","",text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
+}
+const day=d=>new Date(d+"T00:00:00Z");
+const sunday=w=>new Date(+day(w.monday)+6*86400000).toISOString().slice(0,10);
+const dateText=d=>d.replaceAll("-",".");
+const range=w=>dateText(w.monday)+"  —  "+dateText(sunday(w));
+const bj=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,16);
+icons.copy='<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/>';
+function credential(box,label,value){
+ const row=node(box,"div","credential");
+ node(row,"span","",label);
+ if(!value){node(row,"span","","未公布");return}
+ const b=node(row,"button","copy"),txt=node(b,"span","",value);
+ b.title="复制"+label;b.setAttribute("aria-label",b.title+" "+value);
+ icon(b,"copy"); b.append(b.firstChild);
+ let reset;
+ b.onclick=async()=>{
+  const data=label==="会议号"?value.replace(/ /g,""):value;
+  try{
+   await navigator.clipboard.writeText(data);
+   clearTimeout(reset);txt.textContent="已复制";b.classList.add("done");
+   reset=setTimeout(()=>{txt.textContent=value;b.classList.remove("done")},1200);
+  }catch{
+   const r=document.createRange();r.selectNodeContents(txt);
+   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+   b.title="已选中，请手动复制";
+  }
+ };
+}
+function meetingUrl(url){
+ if(!url)return false;
+ try{
+  const u=new URL(url);
+  return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&
+    (/^([a-z0-9-]+\.)*zoom\.(us|com|com\.cn)$/.test(u.hostname)&&/^\/(j|my|s|webinar|meeting)\//.test(u.pathname)||
+     ["meeting.tencent.com","voovmeeting.com","www.voovmeeting.com"].includes(u.hostname));
+ }catch{return false}
+}
+const buttons=[...document.querySelectorAll(".filters button")];
+let weeks=[],filter="全部";
+function render(w){
+ const now=bj();
+ const current=now.slice(0,10)>=w.monday&&now.slice(0,10)<=sunday(w);
+ $("heading").textContent=current?"本周日程":"当期日程";
+ $("range").textContent=range(w);
+ document.title="北京量子引力讲座周报｜"+range(w);
+ $("archive").value=w.monday;
+ for(const b of buttons)b.setAttribute("aria-pressed",String(b.textContent===filter));
+ const list=w.talks.filter(t=>filter==="全部"||filter===t.mode||(filter==="推荐"&&t.pick))
+   .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $("count").textContent=list.length+" 场";
+ $("empty").hidden=list.length>0;
+ $("empty").textContent=w.talks.length?"当前筛选条件下没有场次。":"本期暂未核实到符合条件的讲座。";
+ $("notes").textContent="核对日期 "+dateText(w.checked)+"　"+(w.note||"");
+ const root=$("schedule");root.replaceChildren();
+ for(const date of new Set(list.map(t=>t.date))){
+  const sec=node(root,"section","group");
+  const d=node(sec,"div","day");node(d,"b","",dateText(date.slice(5)));node(d,"span","","星期"+"日一二三四五六"[day(date).getUTCDay()]);
+  const items=node(sec,"div");
+  for(const t of list.filter(item=>item.date===date)){
+   const art=node(items,"article"),main=node(art,"div"),stamp=node(main,"div","stamp");
+   node(stamp,"time","",t.time);
+   if(t.pick)node(stamp,"small","pick","★ 推荐");
+   if(t.tag)node(stamp,"small","",t.tag);
+   const [start,end]=t.time.split("–");
+   if(end&&t.tag!=="取消"&&now>=date+"T"+start)node(stamp,"small","",now>=date+"T"+end?"已结束":"进行中");
+   link(node(main,"h3"),t.url,t.title);
+   const who=node(main,"div","speaker");
+   node(who,"strong","",t.speaker);node(who,"span","",t.affiliation);
+   node(main,"p","summary",t.summary);
+   if(t.note)node(main,"p","note",t.note);
+   const side=node(art,"aside");
+   const v=node(side,"div","venue",t.venue);icon(v,t.mode==="线上"?"online":"local");
+   if(t.mode==="线上"){
+    side.classList.add("online");
+    const box=node(side,"div","credentials");
+    credential(box,"会议号",t.meetingId);
+    if(t.passcode||!t.access?.includes("未公布密码"))credential(box,"密码",t.passcode);
+    if(meetingUrl(t.join)&&t.tag!=="取消"){
+     const a=link(side,t.join,"进入"+(t.venue==="Zoom"?" Zoom":"会议"));a.className="entry";
+    }else if(!t.access?.includes("直达链接")&&t.tag!=="取消"){
+     node(box,"div","access","直达链接未公布");
+    }
+   }
+   if(t.access)node(side,"div","access",t.access);
+   const links=node(side,"div","links");icon(link(links,t.url,"官方详情"),"link");
+   if(t.poster)link(links,t.poster,"官方海报");
+   if(t.paper)link(links,t.paper,"论文");
+  }
+ }
+}
+function fromHash(){
+ const w=weeks.find(w=>"#week-"+w.monday===location.hash)||weeks[0];filter="全部";render(w);
+}
+async function init(){
+ try{
+  const packed=$("embedded");
+  if(packed)weeks=JSON.parse(packed.textContent);
+  else{
+   const res=await fetch("./weeks.json",{cache:"no-cache"});
+   if(!res.ok)throw new Error("No data");
+   weeks=await res.json();
+  }
+  weeks.sort((a,b)=>b.monday.localeCompare(a.monday));
+  for(const w of weeks)node($("archive"),"option","",range(w)).value=w.monday;
+  $("archive").onchange=e=>{location.hash="week-"+e.target.value;window.scrollTo(0,0)};
+  window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#week-")||!location.hash)fromHash()});
+  for(const b of buttons)b.onclick=()=>{filter=b.textContent;render(weeks.find(w=>w.monday===$("archive").value))};
+  fromHash();
+ }catch{
+  $("empty").textContent="周报数据未能加载，请刷新页面，或直接查看下方官方信息来源。";$("empty").hidden=false;
+ }
+}
+init();
+</script>
+</body>
+</html>
